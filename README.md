@@ -1,21 +1,18 @@
-# Day 1 Task 2: BeautifulSoup routines to fetch, parse, and export structural HTML tables from public web portals.
+# [Day 2] Missing Values Imputation
 
-## Setup Instructions
-1. Create a virtual environment:
-   `python -m venv .venv`
-2. Activate the environment:
-   - Windows: `.venv\Scripts\activate`
-   - macOS/Linux: `source .venv/bin/activate`
-3. Install dependencies:
-   `pip install -r requirements.txt`
-4. Run verification script:
-   `python scrape_tables.py`
+Pipeline to audit missing data in dirty datasets, evaluate baseline vs. post-imputation standard deviation, and execute a combined forward-fill (`ffill`) and backward-fill (`bfill`) strategy.
+
+## Setup & Run
+1. `python -m venv .venv`
+2. `.venv\Scripts\activate`
+3. `pip install -r requirements.txt`
+4. `python impute_missing_values.py`
 
 ## Quick Usage Example
 python
-from scrape_tables import fetch_html, extract_tables
+from impute_missing_values import create_dirty_dataset, apply_ffill_bfill
 ```
-html = fetch_html("[https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_population](https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_population)")
-    tables = extract_tables(html, table_class="wikitable")
-    print(tables[0].head())
-```
+dirty_df = create_dirty_dataset()
+   clean_df = apply_ffill_bfill(dirty_df)
+   print(clean_df.isna().sum())
+   ```
